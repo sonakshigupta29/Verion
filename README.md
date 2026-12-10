@@ -1,2 +1,85 @@
 # Verion
-From registration to recognition - A unified platform for event registration, verified participation, attendance approvals and post-event management.
+
+**From registration to recognition.** A unified platform for event registration, verified participation, attendance approvals and post-event management for college events.
+
+> **Status: early development.** The problem research is done and the first version is being built. Items marked *(planned)* are not built yet. This README is updated as features ship.
+
+<!-- CI badge goes here once GitHub Actions is set up -->
+<!-- Live demo link goes here once deployed -->
+
+---
+
+## The problem
+
+At most college events, registration lives in Google Forms, attendance is taken by hand, and the final list reaches teachers days later. Participants who attended are sometimes missing from the final list, and certificates or attendance credit arrive late or never.
+
+### What I found (survey of 9 students)
+
+I surveyed 9 students (5 organisers, 4 participants) about the last event they were part of. Mostly technical events, with sizes from about 40 to 300 people. It is a small sample, so I treat it as early evidence, not proof.
+
+- **Registration:** 9 of 9 used Google Forms. Seat limits were mostly handled by closing registration when full.
+- **Trust gap:** 3 of 4 participants said they were present at an event but missing from the final attendance list "a few times". One never received proof of attendance.
+- **Hardest stages** (7 people answered, up to 3 each): approvals and signatures (5), attendance verification (4), seat limits and cancellations (3), communication (3), certificates (3), check-in (2).
+- **How attendance is taken today:** mic call-outs, printed sheets, signature sheets, a manual spreadsheet. Only 2 events used QR codes.
+- **Approvals vary:** only 2 of 9 events needed any approval. One had a three-step chain (event manager, HOD, subject teachers) that took over a week. So approval is built as an optional per-event setting, not a requirement.
+- **Concerns about using a tool:** data privacy and security came up most, followed by check-in that works with poor internet, access control and hidden costs.
+
+## What Verion does
+
+The goal is one place where an organiser can run an event from registration to a verified attendance record, and a participant can prove they attended.
+
+### Version 1 *(in progress)*
+- Accounts with roles: organiser and participant
+- Create an event with a seat limit
+- Register for an event (no overbooking)
+- Personal QR code per registration, signed and time-limited
+- Organiser check-in by scanning QR codes
+- Attendance list with export to CSV
+
+### Later *(planned)*
+- Certificates generated from verified attendance
+- Check-in that tolerates poor internet connectivity
+- Waitlist and cancellations
+- Optional per-event approval chain (teacher, coordinator, HOD)
+- Attendance analytics
+
+## Design decisions
+
+- **QR codes can't be forged or reused across events.** Codes are signed and expire, and each check-in is validated on the server.
+- **No overbooking.** Seat counts are enforced inside database transactions, with tests for simultaneous registrations.
+- **Privacy by design.** Collect the minimum data, restrict access by role, and let organisers see only their own events.
+- **Approval is optional.** The survey showed it is not universal, so it is a setting, not a mandatory flow.
+
+## Tech stack *(planned)*
+
+| Area | Choice |
+|---|---|
+| Backend | Python, FastAPI |
+| Database | PostgreSQL, SQLAlchemy, Alembic migrations |
+| Auth | JWT with role-based access |
+| Tests | pytest |
+| Local setup | Docker, Docker Compose |
+| CI | GitHub Actions |
+| Cloud | AWS |
+| Frontend | Simple web UI |
+
+## Getting started
+
+*Setup instructions will be added once the first version runs locally.*
+
+## Roadmap
+
+- [x] Problem research and survey
+- [ ] Data model and project structure
+- [ ] Authentication and roles
+- [ ] Events and registration with seat limits
+- [ ] Signed QR codes and check-in
+- [ ] Attendance list and CSV export
+- [ ] Automated tests and CI
+- [ ] Simple web interface
+- [ ] First deployment on AWS
+- [ ] Pilot at a real college event
+
+## Author
+
+Built by [Sonakshi Gupta](https://github.com/sonakshigupta29).
