@@ -50,7 +50,7 @@ The goal is one place where an organiser can run an event from registration to a
 - **Privacy by design.** Collect the minimum data, restrict access by role, and let organisers see only their own events.
 - **Approval is optional.** The survey showed it is not universal, so it is a setting, not a mandatory flow.
 
-## Tech stack *(planned)*
+## Tech stack 
 
 | Area | Choice |
 |---|---|
