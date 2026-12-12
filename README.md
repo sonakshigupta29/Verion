@@ -63,6 +63,33 @@ The goal is one place where an organiser can run an event from registration to a
 | Cloud | AWS |
 | Frontend | Simple web UI |
 
+## Database Design
+
+Verion uses PostgreSQL with SQLAlchemy models and Alembic migrations.
+
+### Entity Relationship Diagram
+
+![Verion Database Schema](docs/db_verion_.png)
+
+### Database Tables
+
+| Table | Purpose |
+|---|---|
+| `users` | Stores organiser and participant accounts |
+| `events` | Stores event details, organiser reference, seat limit and schedule |
+| `registrations` | Connects participants to events and tracks registration status |
+| `check_ins` | Stores verified attendance records and verification details |
+
+**Key relationships:**
+- One organiser can create multiple events.
+- Participants can register for multiple events.
+- Each event can have multiple registrations.
+- Each registration can have at most one check-in.
+
+### Migrations
+
+Alembic manages database schema changes. The initial migration creates all four tables with their foreign keys, constraints and indexes.
+
 ## Getting started
 
 *Setup instructions will be added once the first version runs locally.*
@@ -70,7 +97,7 @@ The goal is one place where an organiser can run an event from registration to a
 ## Roadmap
 
 - [x] Problem research and survey
-- [ ] Data model and project structure
+- [x] Data model and project structure
 - [ ] Authentication and roles
 - [ ] Events and registration with seat limits
 - [ ] Signed QR codes and check-in
