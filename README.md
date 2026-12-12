@@ -67,7 +67,6 @@ The goal is one place where an organiser can run an event from registration to a
 
 Verion uses PostgreSQL with SQLAlchemy models and Alembic migrations.
 
-### Entity Relationship Diagram
 
 ![Verion Database Schema](docs/db_verion_.png)
 
@@ -92,7 +91,25 @@ Alembic manages database schema changes. The initial migration creates all four 
 
 ## Getting started
 
-*Setup instructions will be added once the first version runs locally.*
+### Prerequisites
+
+- Python 3.11+
+- Docker Desktop
+- Docker Compose
+
+### Setup
+
+1. Clone the repository.
+2. Create a `.env` file using `.env.example`.
+3. Start the application:
+
+```bash
+docker compose up --build
+```
+
+The API will be available at `http://localhost:8000`.
+
+API documentation: `http://localhost:8000/docs`
 
 ## Roadmap
 
