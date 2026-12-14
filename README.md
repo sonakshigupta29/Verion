@@ -89,6 +89,26 @@ Verion uses PostgreSQL with SQLAlchemy models and Alembic migrations.
 
 Alembic manages database schema changes. The initial migration creates all four tables with their foreign keys, constraints and indexes.
 
+## API Endpoints
+
+| Method | Endpoint | Description | Status |
+|---|---|---|---|
+| GET | `/health` | Application health check | Implemented |
+| GET | `/health/db` | Database connectivity check | Implemented |
+| POST | `/auth/register` | User registration with secure password hashing | Implemented |
+| POST | `/auth/login` | User login and JWT authentication | Planned |
+
+### Authentication and Security
+
+- Pydantic-based request and response validation.
+- Argon2id password hashing with random salts.
+- Duplicate email prevention through database constraints.
+- Request-scoped database sessions.
+- Password hashes excluded from API responses.
+- Public registration restricted to student accounts.
+
+The registration endpoint has been manually tested for successful registration, duplicate emails, invalid inputs, and secure password storage.
+
 ## Getting started
 
 ### Prerequisites
