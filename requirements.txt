@@ -4,3 +4,7 @@ psycopg[binary]
 SQLAlchemy
 alembic
 python-dotenv
+pydantic>=2,<3
+pwdlib[argon2]
+PyJWT
+email-validator
