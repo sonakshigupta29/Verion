@@ -1,4 +1,4 @@
-""" responsibilities - creating registration logic and authorization api. """
+""" responsibilities - creating registration and login logic and authorization of api. """
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
@@ -6,9 +6,22 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.core.database import get_db
-from app.core.security import hash_password
 from app.models.users import User
-from app.schemas.auth import UserRegister, UserResponse
+
+from app.core.dependencies import get_current_user
+
+from app.schemas.auth import (
+    UserRegister,
+    UserResponse,
+    UserLogin,
+    Token
+)
+
+from app.core.security import (
+    hash_password,
+    verify_password,
+    create_access_token
+)
 
 
 router = APIRouter(
@@ -16,7 +29,7 @@ router = APIRouter(
     tags=["Authentication"]
 )
 
-
+# Registration endpoint
 @router.post(
     "/register",
     response_model=UserResponse,
@@ -59,3 +72,39 @@ def register(
     db.refresh(new_user)
 
     return new_user
+
+# 1st protected end point
+@router.get("/me", response_model=UserResponse)
+def get_me(
+    current_user: User = Depends(get_current_user)
+):
+    return current_user
+
+# Login endpoint
+@router.post("/login", response_model=Token)
+def login(
+    user_data: UserLogin,
+    db: Session = Depends(get_db)
+):
+    email = user_data.email.lower()
+
+    user = db.scalar(
+        select(User).where(User.email == email)
+    )
+
+    if not user or not verify_password(
+        user_data.password,
+        user.password_hash
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    access_token = create_access_token(user.id)
+
+    return {
+        "access_token": access_token,
+        "token_type": "bearer"
+    }
