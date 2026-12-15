@@ -96,7 +96,9 @@ Alembic manages database schema changes. The initial migration creates all four 
 | GET | `/health` | Application health check | Implemented |
 | GET | `/health/db` | Database connectivity check | Implemented |
 | POST | `/auth/register` | User registration with secure password hashing | Implemented |
-| POST | `/auth/login` | User login and JWT authentication | Planned |
+| POST | `/auth/login` | User login and JWT authentication | Implemented |
+| POST | /auth/login | Authenticate user and issue JWT | Implemented |
+| GET | /auth/me | Retrieve authenticated user profile | Implemented |
 
 ### Authentication and Security
 
@@ -106,6 +108,11 @@ Alembic manages database schema changes. The initial migration creates all four 
 - Request-scoped database sessions.
 - Password hashes excluded from API responses.
 - Public registration restricted to student accounts.
+- JWT-based authentication using PyJWT and HS256.
+- Access tokens with a 30-minute expiration.
+- Bearer token authentication for protected endpoints.
+- Reusable authentication dependency for user identification.
+- Manual testing of login credentials and input validation.
 
 The registration endpoint has been manually tested for successful registration, duplicate emails, invalid inputs, and secure password storage.
 
