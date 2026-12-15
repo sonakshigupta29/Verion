@@ -96,9 +96,8 @@ Alembic manages database schema changes. The initial migration creates all four 
 | GET | `/health` | Application health check | Implemented |
 | GET | `/health/db` | Database connectivity check | Implemented |
 | POST | `/auth/register` | User registration with secure password hashing | Implemented |
-| POST | `/auth/login` | User login and JWT authentication | Implemented |
-| POST | /auth/login | Authenticate user and issue JWT | Implemented |
-| GET | /auth/me | Retrieve authenticated user profile | Implemented |
+| POST | `/auth/login` | Authenticate user and issue JWT | Implemented |
+| GET | `/auth/me` | Retrieve authenticated user profile | Implemented |
 
 ### Authentication and Security
 
