@@ -97,23 +97,61 @@ Alembic manages database schema changes. The initial migration creates all four 
 | GET | `/health/db` | Database connectivity check | Implemented |
 | POST | `/auth/register` | User registration with secure password hashing | Implemented |
 | POST | `/auth/login` | Authenticate user and issue JWT | Implemented |
-| GET | `/auth/me` | Retrieve authenticated user profile | Implemented |
+| GET  | `/auth/me` | Retrieve authenticated user profile| Implemented |
+| GET  | `/auth/organizer-only`	| Organisers only (temporary testing endpoint) | Implemented |
 
 ### Authentication and Security
 
-- Pydantic-based request and response validation.
-- Argon2id password hashing with random salts.
-- Duplicate email prevention through database constraints.
-- Request-scoped database sessions.
-- Password hashes excluded from API responses.
-- Public registration restricted to student accounts.
-- JWT-based authentication using PyJWT and HS256.
-- Access tokens with a 30-minute expiration.
-- Bearer token authentication for protected endpoints.
-- Reusable authentication dependency for user identification.
-- Manual testing of login credentials and input validation.
+- Secure password hashing using Argon2id.
+- JWT-based authentication with token expiration and signature verification.
+- HTTPBearer authentication for protected endpoints.
+- Role-Based Access Control (RBAC) for students and organisers.
+- Reusable authentication and authorization dependencies.
+- Server-side role verification using PostgreSQL.
+- Public registration restricted to the student role to prevent privilege escalation.
 
-The registration endpoint has been manually tested for successful registration, duplicate emails, invalid inputs, and secure password storage.
+## Testing
+
+Verion uses pytest and FastAPI's TestClient for automated integration testing.
+
+### Testing infrastructure
+
+- Separate PostgreSQL test database (`verion_test_db`).
+- FastAPI dependency overrides for database isolation.
+- Reusable pytest fixtures for database sessions, registered users and authentication headers.
+- Automatic test setup and cleanup.
+- Isolated test data for each test case.
+
+### Current test coverage
+
+| Test case | Status |
+|---|---|
+| Successful user registration | Passed |
+| Successful login | Passed |
+| Incorrect password rejection | Passed |
+| Invalid JWT rejection | Passed |
+| Authenticated user profile retrieval | Passed |
+| Unauthenticated organiser endpoint access | Passed |
+| Student access restriction | Passed |
+| Authorised organiser access | Passed |
+
+**Current status: 8/8 integration tests passing.**
+
+### Running tests locally
+
+Ensure the PostgreSQL Docker container is running and `TEST_DATABASE_URL` points to the dedicated test database.
+
+Install development dependencies:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+Run the test suite:
+
+```bash
+python -m pytest -v
+```
 
 ## Getting started
 
