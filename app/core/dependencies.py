@@ -49,3 +49,16 @@ def get_current_user(
         raise credentials_exception
 
     return user
+
+# RBAC - ORGANIZER
+def require_organizer(
+    current_user: User = Depends(get_current_user)
+) -> User:
+
+    if current_user.role != "organizer":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Organizer access required"
+        )
+
+    return current_user

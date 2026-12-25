@@ -8,7 +8,10 @@ from sqlalchemy.exc import IntegrityError
 from app.core.database import get_db
 from app.models.users import User
 
-from app.core.dependencies import get_current_user
+from app.core.dependencies import (
+    get_current_user,
+    require_organizer
+)
 
 from app.schemas.auth import (
     UserRegister,
@@ -79,6 +82,17 @@ def get_me(
     current_user: User = Depends(get_current_user)
 ):
     return current_user
+
+# temporary endpoint for testing RBAC, will remove it once have actual organiser routes.
+@router.get("/organizer-only")
+def organizer_only(
+    current_user: User = Depends(require_organizer)
+):
+    return {
+        "message": "Organizer access granted",
+        "user_id": current_user.id,
+        "role": current_user.role
+    }
 
 # Login endpoint
 @router.post("/login", response_model=Token)
